@@ -15,6 +15,7 @@ import { PatientAppointments } from './pages/patient/Appointments'
 import { DoctorAppointments } from './pages/doctor/Appointments'
 import { ConsultationRoom } from './pages/consultation/ConsultationRoom'
 import { ConsultationReport } from './pages/consultation/ConsultationReport'
+import { Games } from './pages/patient/Games'
 
 function App() {
   return (
@@ -44,7 +45,7 @@ function App() {
         path="/patient/games"
         element={
           <ProtectedRoute allowedRoles={['patient']}>
-            <PlaceholderPage title="Cognitive games" />
+            <Games />
           </ProtectedRoute>
         }
       />
