@@ -8,7 +8,7 @@ const tones = [
   { name: 'bleu', style: 'bg-brand-blue-soft text-brand-blue' },
   { name: 'turquoise', style: 'bg-brand-teal-soft text-brand-teal' },
   { name: 'ambre', style: 'bg-brand-amber-soft text-brand-amber' },
-  { name: 'violet', style: 'bg-brand-indigo-soft text-brand-indigo' },
+  { name: 'violet', style: 'bg-brand-indigo text-white' },
 ]
 
 export const SequenceRecallGame = ({

@@ -29,4 +29,13 @@ export const gamesApi = {
       auth,
     )
   },
+  getPatientProgress: (patientId: string | number, auth: AuthTokenAdapter, gameType?: GameType, periodDays = 90) => {
+    const query = new URLSearchParams({ period_days: String(periodDays) })
+    if (gameType) query.set('game_type', gameType)
+    return requestJson<GameProgressResponse>(
+      `${API_BASE_URL}/api/patients/${encodeURIComponent(String(patientId))}/games/progress/?${query.toString()}`,
+      { method: 'GET' },
+      auth,
+    )
+  },
 }

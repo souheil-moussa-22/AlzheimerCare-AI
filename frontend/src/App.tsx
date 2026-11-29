@@ -16,6 +16,7 @@ import { DoctorAppointments } from './pages/doctor/Appointments'
 import { ConsultationRoom } from './pages/consultation/ConsultationRoom'
 import { ConsultationReport } from './pages/consultation/ConsultationReport'
 import { Games } from './pages/patient/Games'
+import { Progress } from './pages/patient/Progress'
 
 function App() {
   return (
@@ -53,7 +54,7 @@ function App() {
         path="/patient/progress"
         element={
           <ProtectedRoute allowedRoles={['patient']}>
-            <PlaceholderPage title="My progress" />
+            <Progress />
           </ProtectedRoute>
         }
       />

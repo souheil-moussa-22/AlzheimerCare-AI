@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Difficulty, GameRawResult } from '../../types'
 import { Button } from '../ui'
 
@@ -24,6 +24,14 @@ export const MemoryPairsGame = ({
   const [errors, setErrors] = useState(0)
   const [locked, setLocked] = useState(false)
   const [startedAt] = useState(() => Date.now())
+  const mismatchTimeout = useRef<number | null>(null)
+
+  useEffect(
+    () => () => {
+      if (mismatchTimeout.current !== null) window.clearTimeout(mismatchTimeout.current)
+    },
+    [],
+  )
 
   const chooseCard = (index: number) => {
     if (locked || matched.includes(index) || selected.includes(index)) return
@@ -52,7 +60,8 @@ export const MemoryPairsGame = ({
 
     setErrors((count) => count + 1)
     setLocked(true)
-    window.setTimeout(() => {
+    mismatchTimeout.current = window.setTimeout(() => {
+      mismatchTimeout.current = null
       setSelected([])
       setLocked(false)
     }, 700)
