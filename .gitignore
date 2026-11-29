@@ -1,3 +1,4 @@
+backend/media/
 __pycache__/
 *.py[cod]
 *.sqlite3
@@ -6,3 +7,7 @@ venv/
 .venv/
 node_modules/
 .pytest_cache/
+stt-service/debug/
+*.wav
+.env
+stt-service/debug/
