@@ -11,6 +11,7 @@ interface AuthContextValue {
   authError: AuthError
   login: () => Promise<void>
   logout: () => Promise<void>
+  updateUser: (updates: Partial<Pick<AuthUser, 'fullName'>>) => void
   hasRole: (role: UserRole) => boolean
   getAccessToken: () => string | null
   refreshAccessToken: () => Promise<string | null>
@@ -96,6 +97,10 @@ export const AuthProvider = ({
     await keycloak.logout({ redirectUri: `${window.location.origin}/login` })
   }, [disableKeycloak])
 
+  const updateUser = useCallback((updates: Partial<Pick<AuthUser, 'fullName'>>) => {
+    setUser((current) => (current ? { ...current, ...updates } : current))
+  }, [])
+
   const refreshAccessToken = useCallback(async () => {
     if (disableKeycloak) {
       return null
@@ -156,11 +161,12 @@ export const AuthProvider = ({
       authError,
       login,
       logout,
+      updateUser,
       hasRole: (role) => user?.role === role,
       getAccessToken: () => (disableKeycloak ? null : keycloak.token ?? null),
       refreshAccessToken,
     }),
-    [authError, disableKeycloak, login, logout, refreshAccessToken, sessionExpired, user],
+    [authError, disableKeycloak, login, logout, refreshAccessToken, sessionExpired, updateUser, user],
   )
 
   if (!initialized) {
