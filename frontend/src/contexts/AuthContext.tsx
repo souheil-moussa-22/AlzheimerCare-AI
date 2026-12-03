@@ -90,11 +90,12 @@ export const AuthProvider = ({
   }, [disableKeycloak])
 
   const logout = useCallback(async () => {
-    setUser(null)
     if (disableKeycloak) {
+      setUser(null)
       return
     }
-    await keycloak.logout({ redirectUri: `${window.location.origin}/login` })
+    await keycloak.logout({ redirectUri: `${window.location.origin}/login?loggedOut=true` })
+    setUser(null)
   }, [disableKeycloak])
 
   const updateUser = useCallback((updates: Partial<Pick<AuthUser, 'fullName'>>) => {
